@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import secrets
 import shutil
 import sys
@@ -48,6 +49,10 @@ class Recorder:
                 {"type": "exit", "code": code, "signal": signal}
             ),
         )
+
+
+#: No credential and nothing inherited, but SYSTEMROOT: Python 3.10 on Windows cannot start without it.
+MINIMAL_ENV = {"SYSTEMROOT": os.environ.get("SYSTEMROOT", "C:/Windows")}
 
 
 def options(mode: str, **extra: Any) -> CodexDriverOptions:
@@ -112,7 +117,7 @@ def test_a_turn_runs_and_the_key_never_reaches_argv_or_the_child_environment() -
 def test_hostile_output_is_reported_by_shape_and_nothing_of_it_is_forwarded() -> None:
     async def scenario() -> Recorder:
         recorder = Recorder()
-        driver = CodexDriver(options("hostile", parent_env={}), recorder.driver_events())
+        driver = CodexDriver(options("hostile", parent_env=MINIMAL_ENV), recorder.driver_events())
         driver.start()
         await driver.ready()
         await asyncio.sleep(0.3)
@@ -149,7 +154,7 @@ def test_hostile_output_is_reported_by_shape_and_nothing_of_it_is_forwarded() ->
 @windows_only
 def test_stop_ends_the_whole_process_tree_and_proves_it() -> None:
     async def scenario() -> tuple[StopVerdict, Any]:
-        driver = CodexDriver(options("tree", parent_env={}), Recorder().driver_events())
+        driver = CodexDriver(options("tree", parent_env=MINIMAL_ENV), Recorder().driver_events())
         driver.start()
         await driver.ready()
         tree = driver.process_tree()
@@ -169,7 +174,7 @@ def test_a_platform_without_containment_is_refused_before_anything_runs(
 
     async def scenario() -> tuple[Recorder, CodexDriver]:
         recorder = Recorder()
-        driver = CodexDriver(options("normal", parent_env={}), recorder.driver_events())
+        driver = CodexDriver(options("normal", parent_env=MINIMAL_ENV), recorder.driver_events())
         driver.start()
         await driver.ready()
         return recorder, driver

@@ -79,7 +79,9 @@ import sys
 from prism_acp import AcpAgent, serve
 from prism_acp.claude import CAPABILITIES, ClaudeDriver, ClaudeDriverOptions
 
-base = ClaudeDriverOptions(cwd="C:/Projects/my-app", model="claude-sonnet-5-5", permission_prompts=["*"])
+base = ClaudeDriverOptions(
+    cwd="C:/Projects/my-app", model="claude-sonnet-5-5", permission_prompts=["*"]
+)
 
 
 async def main() -> None:

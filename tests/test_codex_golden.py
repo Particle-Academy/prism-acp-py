@@ -218,6 +218,12 @@ async def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
         ),
         factory,
     )
+    # A virtual clock: time moves only in a "wait" action, as under the reference's fake timers. On a real clock a
+    # drain can span a tick (15.6 ms on Windows before Python 3.13) and fire a 10 ms deadline the scenario never
+    # waited for.
+    loop = asyncio.get_running_loop()
+    clock = [loop.time()]
+    loop.time = lambda: clock[0]  # type: ignore[method-assign]
     try:
         driver.start()
         await driver.ready()
@@ -239,7 +245,7 @@ async def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
             elif kind == "setModel":
                 await driver.set_model(action["model"])
             elif kind == "wait":
-                await asyncio.sleep(action["ms"] / 1000)
+                clock[0] += action["ms"] / 1000
             else:
                 raise AssertionError(f"unknown oracle action {kind}")
             await drain()

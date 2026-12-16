@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from conftest import windows_only
 
 from prism_acp import VERSION, cli
 from prism_acp.process import ContainmentUnavailable
@@ -68,6 +69,7 @@ def test_a_model_that_is_empty_or_could_be_read_as_a_flag_is_refused(
         cli.build({"cwd": str(tmp_path), "model": model}, platform="win32")
 
 
+@windows_only  # an absolute working directory is a Windows path here
 def test_claude_asks_before_every_tool_and_declares_permission_requests(tmp_path: Path) -> None:
     base, capabilities, provider = cli.build(
         {"cwd": str(tmp_path), "model": "claude-sonnet-5-5"}, platform="win32"
@@ -79,6 +81,7 @@ def test_claude_asks_before_every_tool_and_declares_permission_requests(tmp_path
     assert capabilities["permissionRequests"] is True
 
 
+@windows_only  # an absolute working directory is a Windows path here
 def test_codex_uses_its_own_defaults(tmp_path: Path) -> None:
     base, _capabilities, provider = cli.build(
         {"provider": "codex", "cwd": str(tmp_path), "codex-binary": "C:\\tools\\codex.exe"},
