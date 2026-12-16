@@ -1,0 +1,1253 @@
+{
+ "claudeRateLimit": [
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":null,\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got null\"}",
+   null
+  ],
+  [
+   "{\"status\":true,\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got true\"}",
+   null
+  ],
+  [
+   "{\"status\":0,\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got 0\"}",
+   null
+  ],
+  [
+   "{\"status\":0,\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got 0\"}",
+   null
+  ],
+  [
+   "{\"status\":-1,\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got -1\"}",
+   null
+  ],
+  [
+   "{\"status\":0.5,\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got 0.5\"}",
+   null
+  ],
+  [
+   "{\"status\":1e-7,\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got 1e-7\"}",
+   null
+  ],
+  [
+   "{\"status\":10000000000000,\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got 10000000000000\"}",
+   null
+  ],
+  [
+   "{\"status\":null,\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got null\"}",
+   null
+  ],
+  [
+   "{\"status\":9007199254740992,\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got 9007199254740992\"}",
+   null
+  ],
+  [
+   "{\"status\":60,\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got 60\"}",
+   null
+  ],
+  [
+   "{\"status\":1.5,\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got 1.5\"}",
+   null
+  ],
+  [
+   "{\"status\":\"\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"x\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"x\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"x\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"__proto__\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"__proto__\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"__proto__\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"toString\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"toString\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"toString\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"constructor\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"constructor\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"constructor\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":[],\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got array(0)\"}",
+   null
+  ],
+  [
+   "{\"status\":{},\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got object\"}",
+   null
+  ],
+  [
+   "{\"status\":{\"a\":1},\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got object\"}",
+   null
+  ],
+  [
+   "{\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got undefined\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":null,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected finite number > 0 (epoch seconds), got null\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":true,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected finite number > 0 (epoch seconds), got true\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":0,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected finite number > 0 (epoch seconds), got 0\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":0,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected finite number > 0 (epoch seconds), got 0\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":-1,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected finite number > 0 (epoch seconds), got -1\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":0.5,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":500,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":0.5,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1e-7,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":0.00009999999999999999,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1e-7,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":10000000000000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected valid epoch seconds representable as a JavaScript date, got 10000000000000\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":null,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected finite number > 0 (epoch seconds), got null\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":9007199254740992,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected valid epoch seconds representable as a JavaScript date, got 9007199254740992\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":60,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":60000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":60,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1.5,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1500,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1.5,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":\"\",\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected finite number > 0 (epoch seconds), got string(0)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":\"x\",\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected finite number > 0 (epoch seconds), got string(1)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":\"__proto__\",\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected finite number > 0 (epoch seconds), got string(9)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":\"toString\",\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected finite number > 0 (epoch seconds), got string(8)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":\"constructor\",\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected finite number > 0 (epoch seconds), got string(11)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":[],\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected finite number > 0 (epoch seconds), got array(0)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":{},\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected finite number > 0 (epoch seconds), got object\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":{\"a\":1},\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected finite number > 0 (epoch seconds), got object\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected finite number > 0 (epoch seconds), got undefined\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":null,\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: rateLimitType expected string, got null\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":true,\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: rateLimitType expected string, got true\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":0,\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: rateLimitType expected string, got 0\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":0,\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: rateLimitType expected string, got 0\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":-1,\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: rateLimitType expected string, got -1\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":0.5,\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: rateLimitType expected string, got 0.5\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":1e-7,\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: rateLimitType expected string, got 1e-7\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":10000000000000,\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: rateLimitType expected string, got 10000000000000\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":null,\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: rateLimitType expected string, got null\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":9007199254740992,\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: rateLimitType expected string, got 9007199254740992\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":60,\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: rateLimitType expected string, got 60\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":1.5,\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: rateLimitType expected string, got 1.5\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit:  window, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"x\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"x\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"x\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: x window, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"__proto__\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"__proto__\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"__proto__\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: __proto__ window, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"toString\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"toString\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"toString\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: toString window, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"constructor\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"constructor\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"constructor\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: constructor window, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":[],\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: rateLimitType expected string, got array(0)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":{},\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: rateLimitType expected string, got object\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":{\"a\":1},\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: rateLimitType expected string, got object\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: rateLimitType expected string, got undefined\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":null,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":null,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":true,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":true,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":0,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":0,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":0,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":0,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":-1,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":-1,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":0.5,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":0.5,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":1e-7,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":1e-7,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":10000000000000,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":10000000000000,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":null,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":null,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":9007199254740992,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":9007199254740992,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":60,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":60,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":1.5,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":1.5,\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"x\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"x\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"x\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"__proto__\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"__proto__\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"__proto__\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"toString\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"toString\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"toString\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"constructor\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"constructor\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"constructor\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":[],\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":[],\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":{},\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":{},\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":{\"a\":1},\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":{\"a\":1},\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":null,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":null,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":true,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":true,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":0,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":0,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":0,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":0,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":-1,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":-1,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":0.5,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":0.5,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":1e-7,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":1e-7,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":10000000000000,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":10000000000000,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":null,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":null,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":9007199254740992,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":9007199254740992,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":60,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":60,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":1.5,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":1.5,\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"x\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"x\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"x\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"__proto__\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"__proto__\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"__proto__\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"toString\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"toString\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"toString\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"constructor\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"constructor\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"constructor\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":[],\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":[],\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":{},\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":{},\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":{\"a\":1},\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":{\"a\":1},\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":null,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":null,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":true,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":true,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":true,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":0,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":0,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":0,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":0,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":-1,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":-1,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":0.5,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":0.5,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":1e-7,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":1e-7,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":10000000000000,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":10000000000000,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":null,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":null,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":9007199254740992,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":9007199254740992,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":60,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":60,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":1.5,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":1.5,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":\"\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":\"\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":\"x\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":\"x\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":\"__proto__\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":\"__proto__\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":\"toString\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":\"toString\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":\"constructor\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":\"constructor\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":[],\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":[],\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":{},\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":{},\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":{\"a\":1},\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":{\"a\":1},\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":null}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got null\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":true}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got true\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":0}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got 0\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":0}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got 0\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":-1}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got -1\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":0.5}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got 0.5\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":1e-7}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got 1e-7\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":10000000000000}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got 10000000000000\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":null}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got null\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":9007199254740992}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got 9007199254740992\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":60}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got 60\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":1.5}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got 1.5\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":\"\"}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got string(0)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":\"x\"}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got string(1)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":\"__proto__\"}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got string(9)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":\"toString\"}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got string(8)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":\"constructor\"}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got string(11)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":[]}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got array(0)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{}}}}",
+   "Rate limit: five_hour window, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"a\":1}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.a expected an object, got 1\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows expected an object, got undefined\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":null,\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got null\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":true,\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got true\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":0,\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got 0\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":0,\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got 0\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":-1,\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got -1\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":0.5,\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got 0.5\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":1e-7,\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got 1e-7\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":10000000000000,\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got 10000000000000\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":null,\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got null\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":9007199254740992,\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got 9007199254740992\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":60,\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got 60\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":1.5,\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got 1.5\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":\"\",\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got string(0)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":\"x\",\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got string(1)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":\"__proto__\",\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got string(9)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":\"toString\",\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got string(8)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":\"constructor\",\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got string(11)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":[],\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour expected an object, got array(0)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.utilization expected finite number >= 0, got undefined\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"a\":1},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.utilization expected finite number >= 0, got undefined\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":null,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.utilization expected finite number >= 0, got null\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":true,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.utilization expected finite number >= 0, got true\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 0% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 0% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":-1,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.utilization expected finite number >= 0, got -1\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.5,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.5,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.5,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 50% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":1e-7,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":1e-7,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":1e-7,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 0% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":10000000000000,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":10000000000000,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":10000000000000,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 1000000000000000% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":null,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.utilization expected finite number >= 0, got null\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":9007199254740992,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":9007199254740992,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":9007199254740992,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 900719925474099200% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":60,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":60,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":60,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 6000% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":1.5,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":1.5,\"resetsAtMs\":1792450800000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":1.5,\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 150% used, resets 2026-10-19T23:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":\"\",\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.utilization expected finite number >= 0, got string(0)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":\"x\",\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.utilization expected finite number >= 0, got string(1)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":\"__proto__\",\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.utilization expected finite number >= 0, got string(9)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":\"toString\",\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.utilization expected finite number >= 0, got string(8)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":\"constructor\",\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.utilization expected finite number >= 0, got string(11)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":[],\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.utilization expected finite number >= 0, got array(0)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":{},\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.utilization expected finite number >= 0, got object\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":{\"a\":1},\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.utilization expected finite number >= 0, got object\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"resetsAt\":1792450800},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.utilization expected finite number >= 0, got undefined\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":null},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected finite number > 0 (epoch seconds), got null\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":true},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected finite number > 0 (epoch seconds), got true\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":0},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected finite number > 0 (epoch seconds), got 0\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":0},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected finite number > 0 (epoch seconds), got 0\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":-1},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected finite number > 0 (epoch seconds), got -1\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":0.5},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":500},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":0.5},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 1970-01-01T00:00:00.500Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1e-7},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":0.00009999999999999999},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1e-7},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 1970-01-01T00:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":10000000000000},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected valid epoch seconds representable as a JavaScript date, got 10000000000000\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":null},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected finite number > 0 (epoch seconds), got null\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":9007199254740992},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected valid epoch seconds representable as a JavaScript date, got 9007199254740992\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":60},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":60000},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":60},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 1970-01-01T00:01:00.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1.5},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1792450800000,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"windows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAtMs\":1500},\"seven_day\":{\"utilization\":0.07,\"resetsAtMs\":1792929200000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":1.5},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}}}",
+   "Rate limit: five_hour window at 29% used, resets 1970-01-01T00:00:01.500Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":\"\"},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected finite number > 0 (epoch seconds), got string(0)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":\"x\"},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected finite number > 0 (epoch seconds), got string(1)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":\"__proto__\"},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected finite number > 0 (epoch seconds), got string(9)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":\"toString\"},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected finite number > 0 (epoch seconds), got string(8)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":\"constructor\"},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected finite number > 0 (epoch seconds), got string(11)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":[]},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected finite number > 0 (epoch seconds), got array(0)\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":{}},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected finite number > 0 (epoch seconds), got object\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29,\"resetsAt\":{\"a\":1}},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected finite number > 0 (epoch seconds), got object\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1792450800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"out_of_credits\",\"isUsingOverage\":false,\"unifiedWindows\":{\"five_hour\":{\"utilization\":0.29},\"seven_day\":{\"utilization\":0.07,\"resetsAt\":1792929200}}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: unifiedWindows.five_hour.resetsAt expected finite number > 0 (epoch seconds), got undefined\"}",
+   null
+  ],
+  [
+   "null",
+   "{\"ok\":false,\"reason\":\"rate_limit: payload expected an object, got null\"}",
+   null
+  ],
+  [
+   "[]",
+   "{\"ok\":false,\"reason\":\"rate_limit: payload expected an object, got array(0)\"}",
+   null
+  ],
+  [
+   "\"x\"",
+   "{\"ok\":false,\"reason\":\"rate_limit: payload expected an object, got string(1)\"}",
+   null
+  ],
+  [
+   "7",
+   "{\"ok\":false,\"reason\":\"rate_limit: payload expected an object, got 7\"}",
+   null
+  ],
+  [
+   "{}",
+   "{\"ok\":false,\"reason\":\"rate_limit: status expected string, got undefined\"}",
+   null
+  ],
+  [
+   "{\"status\":\"rejected\",\"resetsAt\":1700000000,\"rateLimitType\":\"__proto__\",\"unifiedWindows\":{\"__proto__\":{\"utilization\":0.5,\"resetsAt\":1700000001}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"rejected\",\"resetsAtMs\":1700000000000,\"rateLimitType\":\"__proto__\",\"windows\":{\"__proto__\":{\"utilization\":0.5,\"resetsAtMs\":1700000001000}},\"raw\":{\"status\":\"rejected\",\"resetsAt\":1700000000,\"rateLimitType\":\"__proto__\",\"unifiedWindows\":{\"__proto__\":{\"utilization\":0.5,\"resetsAt\":1700000001}}}}}",
+   "Rate limit: __proto__ window at 50% used, resets 2023-11-14T22:13:21.000Z."
+  ],
+  [
+   "{\"status\":\"rejected\",\"resetsAt\":8.64e12,\"rateLimitType\":\"w\",\"unifiedWindows\":{\"w\":{\"utilization\":1.005,\"resetsAt\":8.64e12}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"rejected\",\"resetsAtMs\":8640000000000000,\"rateLimitType\":\"w\",\"windows\":{\"w\":{\"utilization\":1.005,\"resetsAtMs\":8640000000000000}},\"raw\":{\"status\":\"rejected\",\"resetsAt\":8640000000000,\"rateLimitType\":\"w\",\"unifiedWindows\":{\"w\":{\"utilization\":1.005,\"resetsAt\":8640000000000}}}}}",
+   "Rate limit: w window at 100% used, resets +275760-09-13T00:00:00.000Z."
+  ],
+  [
+   "{\"status\":\"rejected\",\"resetsAt\":8640000000000.001,\"rateLimitType\":\"w\",\"unifiedWindows\":{}}",
+   "{\"ok\":false,\"reason\":\"rate_limit: resetsAt expected valid epoch seconds representable as a JavaScript date, got 8640000000000.001\"}",
+   null
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1700000000,\"rateLimitType\":\"h\",\"unifiedWindows\":{\"h\":{\"utilization\":0.125,\"resetsAt\":1700000000}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1700000000000,\"rateLimitType\":\"h\",\"windows\":{\"h\":{\"utilization\":0.125,\"resetsAtMs\":1700000000000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1700000000,\"rateLimitType\":\"h\",\"unifiedWindows\":{\"h\":{\"utilization\":0.125,\"resetsAt\":1700000000}}}}}",
+   "Rate limit: h window at 13% used, resets 2023-11-14T22:13:20.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1700000000,\"rateLimitType\":\"h\",\"unifiedWindows\":{\"h\":{\"utilization\":0.005,\"resetsAt\":1700000000}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1700000000000,\"rateLimitType\":\"h\",\"windows\":{\"h\":{\"utilization\":0.005,\"resetsAtMs\":1700000000000}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1700000000,\"rateLimitType\":\"h\",\"unifiedWindows\":{\"h\":{\"utilization\":0.005,\"resetsAt\":1700000000}}}}}",
+   "Rate limit: h window at 1% used, resets 2023-11-14T22:13:20.000Z."
+  ],
+  [
+   "{\"status\":\"allowed\",\"resetsAt\":1700000000,\"rateLimitType\":\"w\",\"unifiedWindows\":{\"2\":{\"utilization\":0.125,\"resetsAt\":1},\"w\":{\"utilization\":0.285,\"resetsAt\":1700000000.5},\"1\":{\"utilization\":0,\"resetsAt\":5e-324}}}",
+   "{\"ok\":true,\"limit\":{\"status\":\"allowed\",\"resetsAtMs\":1700000000000,\"rateLimitType\":\"w\",\"windows\":{\"1\":{\"utilization\":0,\"resetsAtMs\":4.94e-321},\"2\":{\"utilization\":0.125,\"resetsAtMs\":1000},\"w\":{\"utilization\":0.285,\"resetsAtMs\":1700000000500}},\"raw\":{\"status\":\"allowed\",\"resetsAt\":1700000000,\"rateLimitType\":\"w\",\"unifiedWindows\":{\"1\":{\"utilization\":0,\"resetsAt\":5e-324},\"2\":{\"utilization\":0.125,\"resetsAt\":1},\"w\":{\"utilization\":0.285,\"resetsAt\":1700000000.5}}}}}",
+   "Rate limit: w window at 28% used, resets 2023-11-14T22:13:20.500Z."
+  ]
+ ],
+ "claudeTurn": [
+  [
+   [
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"id\":\"m\",\"content\":[]},\"error\":\"rate_limit\"}",
+    "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"resetsAt\":1800000000,\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":1,\"resetsAt\":1800000000}}}}"
+   ],
+   "{\"reason\":\"rate_limit\",\"kind\":\"rate_limit\",\"resetsAtMs\":1800000000000}",
+   "null"
+  ],
+  [
+   [
+    "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"resetsAt\":1800000000,\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":1,\"resetsAt\":1800000000}}}}",
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"id\":\"m\",\"content\":[]},\"error\":\"rate_limit\"}"
+   ],
+   "{\"reason\":\"rate_limit\",\"kind\":\"rate_limit\",\"resetsAtMs\":1800000000000}",
+   "null"
+  ],
+  [
+   [
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"id\":\"m\",\"content\":[]},\"error\":\"rate_limit\"}",
+    "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"allowed\",\"resetsAt\":1800000000,\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":1,\"resetsAt\":1800000000}}}}"
+   ],
+   "{\"reason\":\"rate_limit\",\"kind\":\"rate_limit\"}",
+   "null"
+  ],
+  [
+   [
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"id\":\"m\",\"content\":[]},\"error\":\"overloaded\"}",
+    "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"resetsAt\":1800000000,\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":1,\"resetsAt\":1800000000}}}}"
+   ],
+   "{\"reason\":\"overloaded\",\"kind\":\"overloaded\"}",
+   "null"
+  ],
+  [
+   [
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":\"toolu_1\",\"message\":{\"id\":\"m\",\"content\":[]},\"error\":\"rate_limit\"}"
+   ],
+   "null",
+   "null"
+  ],
+  [
+   [
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"id\":\"m\",\"content\":[]},\"error\":\"rate_limit\"}",
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{}}"
+   ],
+   "{\"reason\":\"rate_limit\",\"kind\":\"rate_limit\"}",
+   "null"
+  ],
+  [
+   [
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"id\":\"m\",\"content\":[]},\"error\":7}"
+   ],
+   "null",
+   "null"
+  ],
+  [
+   [
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"id\":\"m\",\"content\":[]},\"error\":\"__proto__\"}"
+   ],
+   "{\"reason\":\"__proto__\",\"kind\":\"other\"}",
+   "null"
+  ],
+  [
+   [
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"id\":\"m\",\"content\":[]},\"error\":\"constructor\"}"
+   ],
+   "{\"reason\":\"constructor\",\"kind\":\"other\"}",
+   "null"
+  ],
+  [
+   [
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"id\":\"m\",\"content\":[]},\"error\":\"something_new\"}"
+   ],
+   "{\"reason\":\"something_new\",\"kind\":\"other\"}",
+   "null"
+  ],
+  [
+   [
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"id\":\"m\",\"content\":[]},\"error\":\"authentication_failed\"}"
+   ],
+   "{\"reason\":\"authentication_failed\",\"kind\":\"auth\"}",
+   "null"
+  ],
+  [
+   [
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"id\":\"m\",\"content\":[]},\"error\":\"billing_error\"}"
+   ],
+   "{\"reason\":\"billing_error\",\"kind\":\"billing\"}",
+   "null"
+  ],
+  [
+   [
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"id\":\"m\",\"content\":[]},\"error\":\"account_on_hold\"}"
+   ],
+   "{\"reason\":\"account_on_hold\",\"kind\":\"billing\"}",
+   "null"
+  ],
+  [
+   [
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"id\":\"m\",\"content\":[]},\"error\":\"rate_limit\"}",
+    "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"resetsAt\":1800000000,\"rateLimitType\":\"seven_day\",\"unifiedWindows\":{\"seven_day\":{\"utilization\":1,\"resetsAt\":1900000000}}}}"
+   ],
+   "{\"reason\":\"rate_limit\",\"kind\":\"rate_limit\",\"resetsAtMs\":1900000000000}",
+   "null"
+  ],
+  [
+   [
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"id\":\"m\",\"content\":[]},\"error\":\"rate_limit\"}",
+    "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"resetsAt\":1800000000,\"rateLimitType\":\"toString\",\"unifiedWindows\":{}}}"
+   ],
+   "{\"reason\":\"rate_limit\",\"kind\":\"rate_limit\",\"resetsAtMs\":1800000000000}",
+   "null"
+  ],
+  [
+   [
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"id\":\"m\",\"content\":[]},\"error\":\"rate_limit\"}",
+    "{\"type\":\"rate_limit_event\",\"rate_limit_info\":{\"status\":\"rejected\",\"resetsAt\":10000000000000,\"rateLimitType\":\"five_hour\",\"unifiedWindows\":{\"five_hour\":{\"utilization\":1,\"resetsAt\":10000000000000}}}}"
+   ],
+   "{\"reason\":\"rate_limit\",\"kind\":\"rate_limit\"}",
+   "null"
+  ],
+  [
+   [
+    "{\"type\":\"assistant\",\"parent_tool_use_id\":null,\"message\":{\"id\":\"m\",\"content\":[]},\"error\":\"rate_limit\"}",
+    "{\"type\":\"rate_limit_event\",\"status\":\"rejected\",\"resetsAt\":1800000000,\"rateLimitType\":\"w\",\"unifiedWindows\":{}}"
+   ],
+   "{\"reason\":\"rate_limit\",\"kind\":\"rate_limit\",\"resetsAtMs\":1800000000000}",
+   "null"
+  ],
+  [
+   [
+    "null",
+    "[]",
+    "\"x\""
+   ],
+   "null",
+   "null"
+  ]
+ ]
+}

@@ -1,0 +1,5 @@
+# Fixtures are compared byte for byte, and the Claude hook is installed from its own bytes: no line-ending rewrites.
+* text=auto eol=lf
+*.json -text
+*.ndjson -text
+tests/fixtures/** -text
