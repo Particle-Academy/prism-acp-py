@@ -29,6 +29,10 @@ def main(argv: list[str]) -> int:
     names = zipfile.ZipFile(wheels[0]).namelist()
     if "prism_acp/py.typed" not in names:
         problems.append("py.typed is missing from the wheel")
+    # The Claude permission hook is read from the installed package and installed into each session; without it no
+    # session with permission prompts can start.
+    if "prism_acp/claude/approval_hook.py" not in names:
+        problems.append("the Claude approval hook is missing from the wheel")
     for name in names:
         top = name.split("/", 1)[0]
         if top != "prism_acp" and not top.endswith(".dist-info"):
