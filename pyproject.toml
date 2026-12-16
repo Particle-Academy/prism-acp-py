@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "prism-ai-acp"
+version = "0.1.0"
+description = "Agent Client Protocol (ACP) client for Python: drive the signed-in Claude and Codex CLIs. Windows, zero runtime dependencies."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Particle Academy" }]
+keywords = ["acp", "agent-client-protocol", "claude", "codex", "coding-agents", "prism", "ai-agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Particle-Academy/prism-acp-py"
+Issues = "https://github.com/Particle-Academy/prism-acp-py/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "mypy>=1.11", "ruff>=0.6"]
+
+[project.scripts]
+prism-acp = "prism_acp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/prism_acp"]
+
+# The source archive carries the package and its licence, and nothing else: not tests,
+# fake CLIs, CI workflows or contributor notes. Anchored with a leading slash so a pattern
+# cannot match a nested file of the same name.
+[tool.hatch.build.targets.sdist]
+include = ["/src/prism_acp", "/README.md", "/LICENSE", "/pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src", "tests"]
