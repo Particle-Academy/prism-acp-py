@@ -31,10 +31,11 @@ First release in preparation. Nothing has been published to PyPI.
 - Optional API-key homes and redaction of the key from provider output.
 - JSON that matches JavaScript, and NDJSON framing with a 64,000,000-byte line cap. A refused line is reported by
   its size, never its content.
-- An embedded text file is framed in the prompt as `<file uri="..." mimeType="...">`, its text, and `</file>`,
-  byte for byte as the TypeScript reference (prism-acp-ts#94) and the PHP port do. The uri and type are quoted
-  attributes kept as printable ASCII (`"` `&` `<` `>` as `&quot;` `&amp;` `&lt;` `&gt;`, every other code point
-  as `&#xHEX;`). In the text, `<` is written `&lt;`, an `&` followed by `#` or an ASCII letter is written `&amp;`,
-  and a listed set of characters that read as `<` is written `&#xHEX;`; everything else is kept. A `mimeType` that
-  is not a string is omitted. This changes the framing format from the earlier `<file URI (MIME)>` of the port
-  branch; nothing has been published with the old format.
+- An embedded text file is framed in the prompt as `<file-H uri="..." mimeType="...">`, the text, and `</file-H>`,
+  byte for byte as the TypeScript reference (prism-acp-ts#94) and the PHP port do. The text is carried exactly as
+  supplied, unescaped, so a model can quote and edit it. `H` is derived from the content: the first 32 lowercase hex
+  digits of SHA-256 over the length-prefixed UTF-8 uri, type (with a presence byte) and text, so the closing tag
+  occurs only as the final line; a text that contains its own tag is refused with `PromptRefused`. The uri and type
+  are quoted attributes kept as printable ASCII (`"` `&` `<` `>` as `&quot;` `&amp;` `&lt;` `&gt;`, every other code
+  point as `&#xHEX;`). Unpaired surrogates become U+FFFD first. A `mimeType` that is not a string is omitted.
+  `prompt.file_frame_tag` returns the tag. Nothing has been published with an earlier format.

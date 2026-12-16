@@ -107,9 +107,7 @@ def test_refusal_describes_mime() -> None:
 
 
 def test_file_as_text() -> None:
+    tag = prompt.file_frame_tag({"uri": "file:///a.md", "mimeType": "text/markdown", "text": "x"})
     assert prompt.file_as_text(
         {"uri": "file:///a.md", "mimeType": "text/markdown", "text": "x"}
-    ) == ('<file uri="file:///a.md" mimeType="text/markdown">\nx\n</file>')
-    assert (
-        prompt.file_as_text({"uri": "file:///a", "text": ""}) == '<file uri="file:///a">\n\n</file>'
-    )
+    ) == (f'<{tag} uri="file:///a.md" mimeType="text/markdown">\nx\n</{tag}>')

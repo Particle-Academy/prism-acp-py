@@ -7,7 +7,9 @@ driver unchanged. A plain string is one text block. Ported from prism-acp-ts ``s
 
 from __future__ import annotations
 
+import hashlib
 import re
+import struct
 from typing import Any
 
 from . import _js
@@ -89,71 +91,106 @@ def blocks(content: str | list[Any], accepts: list[str] | tuple[str, ...]) -> li
                 raise PromptRefused(index, _describe(block), "it has no uri")
             if kind == "resource-blob" and _js.string(resource, "blob") == "":
                 raise PromptRefused(index, _describe(block), "its blob is empty")
+            if kind == "resource-text":
+                uri, mime, text = _file_fields(resource)
+                if _tag_for(uri, mime, text) in text:
+                    raise PromptRefused(
+                        index, _describe(block), "its text contains its own frame tag"
+                    )
         checked.append(block)
     return checked
 
 
-#: What is escaped in a file's text: ``<``, an ``&`` that starts something entity-shaped, and the characters a model
-#: may read as ``<`` besides ``<`` itself -- Unicode's confusables for ``<`` (U+02C2, U+1438, U+16B2, U+2039, U+276E,
-#: U+1D236), its compatibility forms (U+FE64 small, U+FF1C fullwidth), the angle brackets (U+2329, U+276C, U+27E8,
-#: U+29FC, U+3008), and the invisible tag characters U+E0000..U+E007F, which spell ASCII without showing anything.
-#: Spelled out code point by code point, identically to the TypeScript reference and the PHP port.
-_FILE_TEXT_ESCAPES = re.compile(
-    "<|&(?=[#A-Za-z])|[\u02c2\u1438\u16b2\u2039\u2329\u276c\u276e\u27e8\u29fc\u3008\ufe64\uff1c"
-    "\U0001d236\U000e0000-\U000e007f]"
-)
-
 #: What is escaped in a header attribute: everything but printable ASCII, and ``"``, ``&``, ``<``, ``>`` within it.
-_FILE_HEADER_ESCAPES = re.compile("[^\x20\x21\x23-\x25\x27-\x3b\x3d\x3f-\x7e]")
+_FILE_HEADER_ESCAPES = re.compile("[^\\x20\\x21\\x23-\\x25\\x27-\\x3b\\x3d\\x3f-\\x7e]")
 
 _HEADER_NAMED = {'"': "&quot;", "&": "&amp;", "<": "&lt;", ">": "&gt;"}
 
+#: A surrogate pair, or a surrogate on its own. A Python string can hold either as separate code points.
+_SURROGATES = re.compile("[\\ud800-\\udbff][\\udc00-\\udfff]|[\\ud800-\\udfff]")
 
-def _hex_ref(character: str) -> str:
-    return f"&#x{ord(character):X};"
+
+def _surrogate(match: re.Match[str]) -> str:
+    found = match.group(0)
+    if len(found) == 2:
+        return chr(0x10000 + ((ord(found[0]) - 0xD800) << 10) + (ord(found[1]) - 0xDC00))
+    return "\ufffd"
 
 
-def _file_body_char(match: re.Match[str]) -> str:
-    character = match.group(0)
-    if character == "<":
-        return "&lt;"
-    if character == "&":
-        return "&amp;"
-    return _hex_ref(character)
+def _well_formed(value: str) -> str:
+    """Each unpaired surrogate as U+FFFD and each pair as its code point, as JavaScript's ``toWellFormed()``."""
+    return _SURROGATES.sub(_surrogate, value)
 
 
 def _file_header_char(match: re.Match[str]) -> str:
     character = match.group(0)
-    return _HEADER_NAMED.get(character) or _hex_ref(character)
+    return _HEADER_NAMED.get(character) or f"&#x{ord(character):X};"
 
 
-def file_as_text(resource: dict[str, Any]) -> str:
-    """A text file as prompt text, framed so the model can tell where the file starts and ends and which file it is::
-
-        <file uri="file:///work/notes.md" mimeType="text/markdown">
-        ...the file's text...
-        </file>
-
-    The uri, the type and the text are chosen by whoever supplied the file, so none of them may end the frame or open
-    another one. The frame's own ``<file`` and ``</file>`` are the ONLY two tags in the output, whatever the input.
-    The bytes are identical to the TypeScript reference's ``fileAsText``.
-
-    - Header attributes (uri, mimeType): printable ASCII is kept except ``"`` ``&`` ``<`` ``>``, which become
-      ``&quot;`` ``&amp;`` ``&lt;`` ``&gt;``; EVERY other code point becomes ``&#xHEX;``. The header is one line of
-      plain ASCII.
-    - Body: ``<`` becomes ``&lt;``; ``&`` becomes ``&amp;`` when the next character is ``#`` or an ASCII letter; and
-      each character a model may read as ``<`` (``_FILE_TEXT_ESCAPES``) becomes ``&#xHEX;``. Everything else is kept.
-    - A ``mimeType`` that is not a string is left out, as an absent one is.
-
-    Hex is uppercase, without leading zeros.
-    """
+def _file_fields(resource: dict[str, Any]) -> tuple[str, str | None, str]:
     mime = _js.string(resource, "mimeType")
+    return (
+        _well_formed(_js.string(resource, "uri") or ""),
+        None if mime is None else _well_formed(mime),
+        _well_formed(_js.string(resource, "text") or ""),
+    )
+
+
+def _length_prefixed(value: str) -> bytes:
+    data = value.encode("utf-8")
+    return struct.pack(">Q", len(data)) + data
+
+
+def _tag_for(uri: str, mime: str | None, text: str) -> str:
+    digest = hashlib.sha256(_length_prefixed(uri))
+    digest.update(b"\x00" if mime is None else b"\x01" + _length_prefixed(mime))
+    digest.update(_length_prefixed(text))
+    return "file-" + digest.hexdigest()[:32]
+
+
+def file_frame_tag(resource: dict[str, Any]) -> str:
+    """The tag a file's frame carries: ``file-`` and the first 32 lowercase hex digits of SHA-256 over, in order,
+
+    - the uri: its UTF-8 byte length as an unsigned 64-bit big-endian integer, then its UTF-8 bytes;
+    - the type: one byte 0x00 when there is none (absent or not a string), else 0x01, then its length and bytes;
+    - the text: its length and bytes as above;
+
+    each taken after unpaired surrogates become U+FFFD.
+    """
+    return _tag_for(*_file_fields(resource))
+
+
+def _frame(uri: str, mime: str | None, text: str, tag: str) -> str:
+    if tag in text:
+        raise ValueError("a text file cannot be framed: its text contains its own frame tag")
     kind = (
         "" if mime is None else f' mimeType="{_FILE_HEADER_ESCAPES.sub(_file_header_char, mime)}"'
     )
-    uri = _FILE_HEADER_ESCAPES.sub(_file_header_char, _js.string(resource, "uri") or "")
-    text = _FILE_TEXT_ESCAPES.sub(_file_body_char, _js.string(resource, "text") or "")
-    return f'<file uri="{uri}"{kind}>\n{text}\n</file>'
+    uri = _FILE_HEADER_ESCAPES.sub(_file_header_char, uri)
+    return f'<{tag} uri="{uri}"{kind}>\n{text}\n</{tag}>'
+
+
+def file_as_text(resource: dict[str, Any]) -> str:
+    """A text file as prompt text, in a frame whose tag name is derived from the file itself::
+
+        <file-0123456789abcdef0123456789abcdef uri="file:///work/notes.md" mimeType="text/markdown">
+        ...the file's text, exactly as supplied...
+        </file-0123456789abcdef0123456789abcdef>
+
+    The uri, the type and the text are chosen by whoever supplied the file. The guarantee: the closing tag
+    ``</file-H>`` occurs exactly once, as the final line, and the header is one line naming exactly the supplied uri
+    and type. The text is carried RAW -- not escaped -- so a model can quote and edit it byte for byte. The bytes are
+    identical to the TypeScript reference's ``fileAsText``.
+
+    - ``H`` is :func:`file_frame_tag`: 32 lowercase hex digits of SHA-256 over the uri, the type and the text. A text
+      cannot contain ``file-H`` without containing its own digest; if it ever does, it is refused, not framed.
+    - Header attributes: printable ASCII is kept except ``"`` ``&`` ``<`` ``>``, which become ``&quot;`` ``&amp;``
+      ``&lt;`` ``&gt;``; EVERY other code point becomes ``&#xHEX;``, uppercase hex without leading zeros. A
+      ``mimeType`` that is not a string is left out, as an absent one is.
+    - Before anything else, each unpaired surrogate in the uri, type and text becomes U+FFFD.
+    """
+    uri, mime, text = _file_fields(resource)
+    return _frame(uri, mime, text, _tag_for(uri, mime, text))
 
 
 def _describe(block: Any) -> str:
