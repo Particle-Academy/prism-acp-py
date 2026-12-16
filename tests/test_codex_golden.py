@@ -218,12 +218,14 @@ async def run_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
         ),
         factory,
     )
-    # A virtual clock: time moves only in a "wait" action, as under the reference's fake timers. On a real clock a
-    # drain can span a tick (15.6 ms on Windows before Python 3.13) and fire a 10 ms deadline the scenario never
-    # waited for.
+    # A virtual clock: time moves only in a "wait" action, as under the reference's fake timers. asyncio runs any
+    # timer due within the monotonic clock's resolution at once, and that resolution is 15.6 ms on Windows before
+    # Python 3.13, so on a real clock a 10 ms deadline would fire before the scenario ever waited. The virtual
+    # clock is exact, so its resolution is too.
     loop = asyncio.get_running_loop()
     clock = [loop.time()]
     loop.time = lambda: clock[0]  # type: ignore[method-assign]
+    loop._clock_resolution = 1e-9  # type: ignore[attr-defined]
     try:
         driver.start()
         await driver.ready()
