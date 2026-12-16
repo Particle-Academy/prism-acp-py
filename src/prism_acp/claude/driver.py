@@ -119,34 +119,26 @@ def args(
     return out
 
 
-def _claude_content(block: dict[str, Any]) -> dict[str, Any]:
-    kind = block.get("type")
-    if kind == "text":
-        return {"type": "text", "text": _js.string(block, "text")}
-    if kind == "image":
+def _claude_content(block: prompt.PreparedBlock) -> dict[str, Any]:
+    if block.type in ("text", "file"):
+        return {"type": "text", "text": block.text}
+    if block.type == "image":
         return {
             "type": "image",
-            "source": {
-                "type": "base64",
-                "media_type": _js.string(block, "mimeType"),
-                "data": _js.string(block, "data"),
-            },
+            "source": {"type": "base64", "media_type": block.mime_type, "data": block.data},
         }
-    resource = block.get("resource")
-    # prompt.blocks admitted only a text resource here.
-    return {
-        "type": "text",
-        "text": prompt.file_as_text(resource if isinstance(resource, dict) else {}),
-    }
+    # prompt.prepare admits no binary file for this driver.
+    raise RuntimeError("a binary file reached the Claude prompt line")
 
 
 def prompt_line(content: str | list[Any]) -> str:
-    """One user turn for ``--input-format stream-json``: the CLI's own message envelope."""
-    checked = prompt.blocks(content, CAPABILITIES["promptBlocks"])
+    """One user turn for ``--input-format stream-json``: the CLI's own message envelope, sent exactly as
+    :func:`prompt.prepare` checked it."""
+    prepared = prompt.prepare(content, CAPABILITIES["promptBlocks"])
     return encode_line(
         {
             "type": "user",
-            "message": {"role": "user", "content": [_claude_content(block) for block in checked]},
+            "message": {"role": "user", "content": [_claude_content(block) for block in prepared]},
         }
     )
 
