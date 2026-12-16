@@ -93,13 +93,67 @@ def blocks(content: str | list[Any], accepts: list[str] | tuple[str, ...]) -> li
     return checked
 
 
+#: What is escaped in a file's text: ``<``, an ``&`` that starts something entity-shaped, and the characters a model
+#: may read as ``<`` besides ``<`` itself -- Unicode's confusables for ``<`` (U+02C2, U+1438, U+16B2, U+2039, U+276E,
+#: U+1D236), its compatibility forms (U+FE64 small, U+FF1C fullwidth), the angle brackets (U+2329, U+276C, U+27E8,
+#: U+29FC, U+3008), and the invisible tag characters U+E0000..U+E007F, which spell ASCII without showing anything.
+#: Spelled out code point by code point, identically to the TypeScript reference and the PHP port.
+_FILE_TEXT_ESCAPES = re.compile(
+    "<|&(?=[#A-Za-z])|[\u02c2\u1438\u16b2\u2039\u2329\u276c\u276e\u27e8\u29fc\u3008\ufe64\uff1c"
+    "\U0001d236\U000e0000-\U000e007f]"
+)
+
+#: What is escaped in a header attribute: everything but printable ASCII, and ``"``, ``&``, ``<``, ``>`` within it.
+_FILE_HEADER_ESCAPES = re.compile("[^\x20\x21\x23-\x25\x27-\x3b\x3d\x3f-\x7e]")
+
+_HEADER_NAMED = {'"': "&quot;", "&": "&amp;", "<": "&lt;", ">": "&gt;"}
+
+
+def _hex_ref(character: str) -> str:
+    return f"&#x{ord(character):X};"
+
+
+def _file_body_char(match: re.Match[str]) -> str:
+    character = match.group(0)
+    if character == "<":
+        return "&lt;"
+    if character == "&":
+        return "&amp;"
+    return _hex_ref(character)
+
+
+def _file_header_char(match: re.Match[str]) -> str:
+    character = match.group(0)
+    return _HEADER_NAMED.get(character) or _hex_ref(character)
+
+
 def file_as_text(resource: dict[str, Any]) -> str:
-    """A text file as prompt text: its uri and type on an opening line, then its text, then a closing line."""
+    """A text file as prompt text, framed so the model can tell where the file starts and ends and which file it is::
+
+        <file uri="file:///work/notes.md" mimeType="text/markdown">
+        ...the file's text...
+        </file>
+
+    The uri, the type and the text are chosen by whoever supplied the file, so none of them may end the frame or open
+    another one. The frame's own ``<file`` and ``</file>`` are the ONLY two tags in the output, whatever the input.
+    The bytes are identical to the TypeScript reference's ``fileAsText``.
+
+    - Header attributes (uri, mimeType): printable ASCII is kept except ``"`` ``&`` ``<`` ``>``, which become
+      ``&quot;`` ``&amp;`` ``&lt;`` ``&gt;``; EVERY other code point becomes ``&#xHEX;``. The header is one line of
+      plain ASCII.
+    - Body: ``<`` becomes ``&lt;``; ``&`` becomes ``&amp;`` when the next character is ``#`` or an ASCII letter; and
+      each character a model may read as ``<`` (``_FILE_TEXT_ESCAPES``) becomes ``&#xHEX;``. Everything else is kept.
+    - A ``mimeType`` that is not a string is left out, as an absent one is.
+
+    Hex is uppercase, without leading zeros.
+    """
     mime = _js.string(resource, "mimeType")
-    label = "" if mime is None else f" ({mime})"
-    uri = _js.string(resource, "uri") or ""
-    text = _js.string(resource, "text") or ""
-    return f"<file {uri}{label}>\n{text}\n</file>"
+    kind = (
+        "" if mime is None else f' mimeType="{_FILE_HEADER_ESCAPES.sub(_file_header_char, mime)}"'
+    )
+    uri = _FILE_HEADER_ESCAPES.sub(_file_header_char, _js.string(resource, "uri") or "")
+    text = _FILE_TEXT_ESCAPES.sub(_file_body_char, _js.string(resource, "text") or "")
+    return f'<file uri="{uri}"{kind}>\n{text}\n</file>'
 
 
 def _describe(block: Any) -> str:
