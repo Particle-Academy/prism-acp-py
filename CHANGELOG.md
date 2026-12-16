@@ -35,7 +35,10 @@ First release in preparation. Nothing has been published to PyPI.
   byte for byte as the TypeScript reference (prism-acp-ts#94) and the PHP port do. The text is carried exactly as
   supplied, unescaped, so a model can quote and edit it. `H` is derived from the content: the first 32 lowercase hex
   digits of SHA-256 over the length-prefixed UTF-8 uri, type (with a presence byte) and text, so the closing tag
-  occurs only as the final line; a text that contains its own tag is refused with `PromptRefused`. The uri and type
+  occurs only as the final line. `prompt.blocks` computes every text file's tag first and refuses with
+  `PromptRefused`, naming the block, any text block or text file whose text contains ANY tag of the same prompt. The uri and type
   are quoted attributes kept as printable ASCII (`"` `&` `<` `>` as `&quot;` `&amp;` `&lt;` `&gt;`, every other code
   point as `&#xHEX;`). Unpaired surrogates become U+FFFD first. A `mimeType` that is not a string is omitted.
   `prompt.file_frame_tag` returns the tag. Nothing has been published with an earlier format.
+- The type and mimeType quoted in a `PromptRefused` message are written as the frame header writes them, so a
+  refusal is one line of plain ASCII.

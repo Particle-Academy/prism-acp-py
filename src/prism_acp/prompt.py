@@ -60,7 +60,9 @@ def block_kind(block: Any) -> str | None:
 
 def blocks(content: str | list[Any], accepts: list[str] | tuple[str, ...]) -> list[dict[str, Any]]:
     """Check a prompt against what a driver takes and return its blocks. Raises PromptRefused for the FIRST block it
-    will not send, so nothing is written for a prompt that would arrive incomplete."""
+    will not send -- including a text block or file whose text contains the frame tag of ANY text file in the same
+    prompt -- so nothing is written for a prompt that would arrive incomplete or with a frame that could be closed
+    early. Each file's tag is computed before any text is checked."""
     items: list[Any] = [{"type": "text", "text": content}] if isinstance(content, str) else content
     if not items:
         raise ValueError("a prompt needs at least one block")
@@ -91,13 +93,24 @@ def blocks(content: str | list[Any], accepts: list[str] | tuple[str, ...]) -> li
                 raise PromptRefused(index, _describe(block), "it has no uri")
             if kind == "resource-blob" and _js.string(resource, "blob") == "":
                 raise PromptRefused(index, _describe(block), "its blob is empty")
-            if kind == "resource-text":
-                uri, mime, text = _file_fields(resource)
-                if _tag_for(uri, mime, text) in text:
-                    raise PromptRefused(
-                        index, _describe(block), "its text contains its own frame tag"
-                    )
         checked.append(block)
+    # Every file's frame tag, then every text in the prompt against all of them: a text holding any tag of this
+    # prompt -- its own or another file's -- could close that frame early, so the prompt is refused instead.
+    tags = [
+        _tag_for(*_file_fields(block["resource"]))
+        for block in checked
+        if block_kind(block) == "resource-text"
+    ]
+    for index, block in enumerate(checked):
+        text = (
+            _js.string(block, "text")
+            if block_kind(block) == "text"
+            else _js.string(_js.get(block, "resource"), "text")
+        )
+        if text is not None and any(tag in text for tag in tags):
+            raise PromptRefused(
+                index, _describe(block), "its text contains a file frame tag of this prompt"
+            )
     return checked
 
 
@@ -184,6 +197,8 @@ def file_as_text(resource: dict[str, Any]) -> str:
 
     - ``H`` is :func:`file_frame_tag`: 32 lowercase hex digits of SHA-256 over the uri, the type and the text. A text
       cannot contain ``file-H`` without containing its own digest; if it ever does, it is refused, not framed.
+    - Across a prompt, :func:`blocks` refuses any text block or file whose text contains the frame tag of ANY file in
+      the same prompt, so each ``</file-H>`` the model reads occurs exactly once, as the last line of its frame.
     - Header attributes: printable ASCII is kept except ``"`` ``&`` ``<`` ``>``, which become ``&quot;`` ``&amp;``
       ``&lt;`` ``&gt;``; EVERY other code point becomes ``&#xHEX;``, uppercase hex without leading zeros. A
       ``mimeType`` that is not a string is left out, as an absent one is.
@@ -211,4 +226,6 @@ def _describe(block: Any) -> str:
     kind = _js.string(block, "type")
     if kind is None:
         kind = "untyped"
-    return kind if mime is None else f"{kind} {mime}"
+    # Both are the sender's words: written as the frame header writes them, so a refusal is one line of plain ASCII.
+    kind = _FILE_HEADER_ESCAPES.sub(_file_header_char, kind)
+    return kind if mime is None else f"{kind} {_FILE_HEADER_ESCAPES.sub(_file_header_char, mime)}"
