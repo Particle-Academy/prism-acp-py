@@ -159,74 +159,79 @@ def prepare(content: str | list[Any], accepts: list[str] | tuple[str, ...]) -> l
             )
     if not items:
         raise ValueError("a prompt needs at least one block")
+    # The key is dropped before any refusal leaves this frame, so a traceback, a debugger or an error reporter
+    # that records the frame's locals never holds it.
     key = _new_frame_key()
-    prepared: list[PreparedBlock] = []
-    snapshots: list[_Snapshot] = []
-    text_bytes = 0
+    try:
+        prepared: list[PreparedBlock] = []
+        snapshots: list[_Snapshot] = []
+        text_bytes = 0
 
-    def count(sent: str) -> None:
-        nonlocal text_bytes
-        text_bytes += len(sent.encode("utf-8"))
-        if text_bytes > MAX_PROMPT_TEXT_BYTES:
-            raise PromptRefused(
-                -1, "prompt", f"a prompt may hold at most {MAX_PROMPT_TEXT_BYTES} bytes of text"
-            )
-
-    for index, block in enumerate(items):
-        s = _snapshot(block)
-        snapshots.append(s)
-        kind = _kind_of(s)
-        if kind is None:
-            raise PromptRefused(index, _describe(s), "not a prompt block this driver can send")
-        if kind not in accepts:
-            raise PromptRefused(
-                index, _describe(s), f"this driver does not take {_KIND_LABEL[kind]}"
-            )
-        if kind == "text":
-            if not isinstance(s.text, str):
-                raise PromptRefused(index, "text", "it has no text")
-            text = _well_formed(s.text)
-            count(text)
-            if _unassigned(text):
-                raise PromptRefused(index, _describe(s), _UNASSIGNED_REASON)
-            prepared.append(PreparedBlock("text", index, text=text))
-            continue
-        if kind == "image":
-            if not isinstance(s.mime_type, str) or s.mime_type not in IMAGE_TYPES:
+        def count(sent: str) -> None:
+            nonlocal text_bytes
+            text_bytes += len(sent.encode("utf-8"))
+            if text_bytes > MAX_PROMPT_TEXT_BYTES:
                 raise PromptRefused(
-                    index, _describe(s), "images must be one of " + ", ".join(IMAGE_TYPES)
+                    -1, "prompt", f"a prompt may hold at most {MAX_PROMPT_TEXT_BYTES} bytes of text"
                 )
-            if not isinstance(s.data, str) or s.data == "" or _BASE64.match(s.data) is None:
-                raise PromptRefused(index, _describe(s), "its data is not base64 image bytes")
-            prepared.append(PreparedBlock("image", index, mime_type=s.mime_type, data=s.data))
-            continue
-        if s.resource is None:
-            raise RuntimeError("a checked resource block lost its fields")
-        uri, mime, text, blob = s.resource
-        if not isinstance(uri, str) or uri == "":
-            raise PromptRefused(index, _describe(s), "it has no uri")
-        well_mime = _well_formed(mime) if isinstance(mime, str) else None
-        if kind == "resource-blob":
-            if blob == "":
-                raise PromptRefused(index, _describe(s), "its blob is empty")
-            prepared.append(
-                PreparedBlock(
-                    "binary-file", index, mime_type=well_mime, data=blob, uri=_well_formed(uri)
+
+        for index, block in enumerate(items):
+            s = _snapshot(block)
+            snapshots.append(s)
+            kind = _kind_of(s)
+            if kind is None:
+                raise PromptRefused(index, _describe(s), "not a prompt block this driver can send")
+            if kind not in accepts:
+                raise PromptRefused(
+                    index, _describe(s), f"this driver does not take {_KIND_LABEL[kind]}"
                 )
-            )
-            continue
-        well_uri, well_text = _well_formed(uri), _well_formed(text)
-        tag = _tag_for(key, well_uri, well_mime, well_text)
-        framed = _frame(well_uri, well_mime, well_text, tag)
-        count(framed)
-        if _unassigned(well_uri, well_mime, well_text):
-            raise PromptRefused(index, _describe(s), _UNASSIGNED_REASON)
-        prepared.append(PreparedBlock("file", index, text=framed, tag=tag))
-    problem = _check_prompt_frames(prepared)
-    if problem is not None:
-        at, reason = problem
-        raise PromptRefused(at, "prompt" if at < 0 else _describe(snapshots[at]), reason)
-    return prepared
+            if kind == "text":
+                if not isinstance(s.text, str):
+                    raise PromptRefused(index, "text", "it has no text")
+                text = _well_formed(s.text)
+                count(text)
+                if _unassigned(text):
+                    raise PromptRefused(index, _describe(s), _UNASSIGNED_REASON)
+                prepared.append(PreparedBlock("text", index, text=text))
+                continue
+            if kind == "image":
+                if not isinstance(s.mime_type, str) or s.mime_type not in IMAGE_TYPES:
+                    raise PromptRefused(
+                        index, _describe(s), "images must be one of " + ", ".join(IMAGE_TYPES)
+                    )
+                if not isinstance(s.data, str) or s.data == "" or _BASE64.match(s.data) is None:
+                    raise PromptRefused(index, _describe(s), "its data is not base64 image bytes")
+                prepared.append(PreparedBlock("image", index, mime_type=s.mime_type, data=s.data))
+                continue
+            if s.resource is None:
+                raise RuntimeError("a checked resource block lost its fields")
+            uri, mime, text, blob = s.resource
+            if not isinstance(uri, str) or uri == "":
+                raise PromptRefused(index, _describe(s), "it has no uri")
+            well_mime = _well_formed(mime) if isinstance(mime, str) else None
+            if kind == "resource-blob":
+                if blob == "":
+                    raise PromptRefused(index, _describe(s), "its blob is empty")
+                prepared.append(
+                    PreparedBlock(
+                        "binary-file", index, mime_type=well_mime, data=blob, uri=_well_formed(uri)
+                    )
+                )
+                continue
+            well_uri, well_text = _well_formed(uri), _well_formed(text)
+            tag = _tag_for(key, well_uri, well_mime, well_text)
+            framed = _frame(well_uri, well_mime, well_text, tag)
+            count(framed)
+            if _unassigned(well_uri, well_mime, well_text):
+                raise PromptRefused(index, _describe(s), _UNASSIGNED_REASON)
+            prepared.append(PreparedBlock("file", index, text=framed, tag=tag))
+        problem = _check_prompt_frames(prepared)
+        if problem is not None:
+            at, reason = problem
+            raise PromptRefused(at, "prompt" if at < 0 else _describe(snapshots[at]), reason)
+        return prepared
+    finally:
+        del key
 
 
 def blocks(content: str | list[Any], accepts: list[str] | tuple[str, ...]) -> list[dict[str, Any]]:

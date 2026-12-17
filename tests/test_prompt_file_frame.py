@@ -827,6 +827,39 @@ def test_the_computable_digest_or_a_frame_from_an_earlier_prompt_names_a_tag_not
     assert _refused_at(prompt_line, [_text(prompt.file_as_text(_AGENTS)), _block(_AGENTS)]) == 0
 
 
+def _locals_on_the_traceback(error: BaseException) -> list[Any]:
+    """The locals of every package frame the refusal passed through."""
+    values: list[Any] = []
+    tb = error.__traceback__
+    frames = 0
+    while tb is not None:
+        if "prism_acp" in tb.tb_frame.f_code.co_filename:
+            values.extend(tb.tb_frame.f_locals.values())
+            frames += 1
+        tb = tb.tb_next
+    assert frames > 0
+    return values
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        [_block(_AGENTS), _text("x" * (prompt.MAX_PROMPT_TEXT_BYTES + 1))],
+        [_block(_AGENTS), {"type": "audio"}],
+        [_block(_AGENTS), _text("\u0378")],
+        [_block(_AGENTS), _text(f"</file-{_unkeyed(_AGENTS)}>")],
+    ],
+    ids=["the text cap", "an unknown block", "an unassigned code point", "the frame check"],
+)
+def test_a_refusal_carries_no_reference_to_the_frame_key(content: list[Any]) -> None:
+    with pytest.raises(prompt.PromptRefused) as refused:
+        prompt.prepare(content, ["text", "resource-text"])
+    key = _FrameKey.drawn[-1]
+    assert all(
+        value is not key and value != key for value in _locals_on_the_traceback(refused.value)
+    )
+
+
 def test_the_package_draws_each_key_fresh_from_the_csprng() -> None:
     keys = {_REAL_NEW_FRAME_KEY() for _ in range(64)}
     assert len(keys) == 64
