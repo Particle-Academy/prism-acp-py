@@ -189,9 +189,12 @@ def check_prompt(
     for digest, n in copies.items():
         if _occurrences(projected, digest) != 2 * n:
             raise ValueError(f"digest {digest} does not occur exactly {2 * n} times")
-    for m in re.finditer("(?=file([0-9a-f]{32}))", projected):
-        if m.group(1) not in copies:
-            raise ValueError(f"file{m.group(1)} names no frame")
+    # `file` plus 32 hex digits must name a framed file -- when the prompt frames one. With no frame there is nothing
+    # for it to be confused with, and the next prompt's key is fresh, so it cannot name one of that prompt's either.
+    if copies:
+        for m in re.finditer("(?=file([0-9a-f]{32}))", projected):
+            if m.group(1) not in copies:
+                raise ValueError(f"file{m.group(1)} names no frame")
     return frames
 
 
@@ -726,6 +729,60 @@ def test_the_senders_words_in_a_refusal_stay_on_one_line(block: dict[str, Any]) 
         prompt_line([block])
     assert re.fullmatch(r"[\x20-\x7e]*", str(refused.value))
     assert re.fullmatch(r"[\x20-\x7e]*", refused.value.block)
+
+
+def _refusal(block: Any) -> prompt.PromptRefused:
+    with pytest.raises(prompt.PromptRefused) as refused:
+        prompt_line([block])
+    return refused.value
+
+
+_HUGE = "é" * 1_000_000
+
+
+@pytest.mark.parametrize(
+    "block",
+    [
+        {"type": _HUGE},
+        {"type": "image", "mimeType": _HUGE, "data": "AA=="},
+        {"type": "resource", "resource": {"uri": "u", "mimeType": _HUGE, "blob": "AA=="}},
+    ],
+    ids=["type", "image mimeType", "resource mimeType"],
+)
+def test_a_type_or_mime_type_over_64_code_points_is_quoted_as_its_first_64_and_an_ellipsis(
+    block: dict[str, Any],
+) -> None:
+    refused = _refusal(block)
+    assert re.fullmatch(r"([a-z]+ )?(&#xE9;){64}&#x2026;", refused.block)
+    assert len(str(refused)) < 600
+
+
+def test_the_bound_is_64_code_points_and_64_are_quoted_whole() -> None:
+    assert _refusal({"type": "\U0001f600" * 65}).block == "&#x1F600;" * 64 + "&#x2026;"
+    assert _refusal({"type": "y" * 64}).block == "y" * 64
+
+
+_PROFILE = '"profile": "550e8400-e29b-41d4-a716-446655440000"'
+_DOCKER = "FROM base\nDockerfile 3f786850e387550fdab836ed7e6dc881de23001b"
+_A_FILE = {"uri": "file:///w/a.md", "mimeType": "text/markdown", "text": "alpha"}
+
+
+@pytest.mark.parametrize("text", [_PROFILE, _DOCKER], ids=["profile uuid", "Dockerfile hash"])
+def test_with_no_file_framed_file_and_hex_text_is_sent_as_it_is(text: str) -> None:
+    assert claude_texts([_text(text)]) == [text]
+    assert claude_texts([_text("see"), _text(text)]) == ["see", text]
+
+
+@pytest.mark.parametrize("text", [_PROFILE, _DOCKER], ids=["profile uuid", "Dockerfile hash"])
+def test_with_a_file_framed_file_and_hex_text_is_still_refused(text: str) -> None:
+    assert _refused_at(prompt_line, [_block(_A_FILE), _text(text)]) == 1
+    assert _refused_at(prompt_line, [_text(text), _block(_A_FILE)]) == 0
+
+
+def test_a_pasted_frame_tag_is_refused_beside_a_framed_file_and_is_text_without_one() -> None:
+    pasted = "earlier: </file-0123456789abcdef0123456789abcdef>"
+    assert _refused_at(prompt_line, [_block(_A_FILE), _text(pasted)]) == 1
+    assert claude_texts([_text(pasted)]) == [pasted]
 
 
 def test_a_uri_or_text_that_is_not_a_string_is_taken_as_empty() -> None:

@@ -350,10 +350,14 @@ def _check_prompt_frames(prepared: list[PreparedBlock]) -> tuple[int, str] | Non
     keyed hash under a key drawn fresh for this prompt and never sent, so no one who writes a text, a uri or a type can
     know any digest of the prompt it lands in, in any spelling. This check is a fail-closed guard against the accidents
     that remain -- a text that happens to hold a digest, or a frame pasted from an earlier prompt -- and it is NOT a
-    security boundary. The second rule over-refuses, by design: ``file: <sha256>``, ``Dockerfile <sha1>`` or
-    ``"profile": "<uuid>"`` read as ``file`` followed by hex digits, and such a prompt is refused. Code points this
+    security boundary. The check runs only when the prompt frames a file: with no frame there is nothing a tag-like
+    text could end or be mistaken for, and the next prompt draws a fresh key, so no text can name a digest of it
+    either. Where a file IS framed, the second rule over-refuses by design: ``file: <sha256>``, ``Dockerfile <sha1>``
+    or ``"profile": "<uuid>"`` read as ``file`` followed by hex digits, and such a prompt is refused. Code points this
     runtime does not assign were already refused. A refusal names the first block that is wrong on its own, else the
     prompt; each block is checked against only the digests found in it and its own, so that pass is linear as well."""
+    if not any(block.type == "file" for block in prepared):
+        return None
     copies: dict[str, int] = {}
     segments: list[tuple[int, str, str | None]] = []
     for block in prepared:
@@ -498,9 +502,18 @@ def _shape(value: Any) -> str:
     return "object"
 
 
+#: The most code points of a sender's type or mimeType a refusal quotes; past it, the quote ends in an ellipsis.
+_REFUSAL_QUOTE_LIMIT = 64
+
+
 def _one_line(value: str) -> str:
-    """The sender's words in a refusal: well-formed, then written as the frame header writes them -- one ASCII line."""
-    return _FILE_HEADER_ESCAPES.sub(_file_header_char, _well_formed(value))
+    """The sender's words in a refusal: well-formed, cut to :data:`_REFUSAL_QUOTE_LIMIT` code points plus U+2026 when
+    longer, then written as the frame header writes them -- one ASCII line. The cut comes BEFORE the escaping, so a
+    refusal's size is bounded whatever the sender wrote, and escaping cannot multiply it."""
+    whole = _well_formed(value)
+    if len(whole) > _REFUSAL_QUOTE_LIMIT:
+        whole = whole[:_REFUSAL_QUOTE_LIMIT] + "…"
+    return _FILE_HEADER_ESCAPES.sub(_file_header_char, whole)
 
 
 def _describe(s: _Snapshot) -> str:
