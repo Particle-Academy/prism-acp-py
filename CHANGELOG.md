@@ -49,7 +49,8 @@ First release in preparation. Nothing has been published to PyPI.
   NFKD, full case folding, and every code point that is not an ASCII letter or digit deleted. Each framed file's
   digest must occur in it exactly twice per identical copy (its opening and closing tag), and `file` followed by 32
   hex digits must name a file framed in that prompt. This is a fail-closed guard against accidental matches, not the
-  boundary (the key is), and it over-refuses by design: text such as `file: <sha256>`, `Dockerfile <sha1>` or
+  boundary (the key is), and it runs only when the prompt frames a file: a prompt with no file is sent without it.
+  Where a file is framed it over-refuses by design: text such as `file: <sha256>`, `Dockerfile <sha1>` or
   `"profile": "<uuid>"` reads as `file` followed by hex digits and is refused. Otherwise the prompt is refused with `PromptRefused`, naming the
   first block that fails on its own, or the prompt as a whole (index -1) when only the joined text fails, as with a
   tag split across text blocks. A text block, or a text file's uri, type or text, holding a code point the runtime's
@@ -58,5 +59,6 @@ First release in preparation. Nothing has been published to PyPI.
   `prompt.MAX_PROMPT_BLOCKS` (10,000) blocks and `prompt.MAX_PROMPT_TEXT_BYTES` (4 MiB) of UTF-8 text, and content
   that is not a string or a list is refused. A list is copied with `list.copy` before it is counted or read, so a
   subclass's own `__len__` or `__iter__` does not change what is checked.
-- The type and mimeType quoted in a `PromptRefused` message are written as the frame header writes them, so a
-  refusal is one line of plain ASCII.
+- The type and mimeType quoted in a `PromptRefused` message are cut to their first 64 code points plus an ellipsis
+  when longer, then written as the frame header writes them, so a refusal is one short line of plain ASCII whatever
+  the sender wrote.
