@@ -23,6 +23,7 @@ import random
 import re
 import secrets
 import time
+import tracemalloc
 import unicodedata
 from collections.abc import Awaitable, Callable
 from typing import Any, ClassVar, TypeVar
@@ -677,6 +678,31 @@ def test_more_than_the_text_cap_is_refused_as_the_prompt() -> None:
     assert _refused_at(prompt_line, [_text("a" * cap), _text("b")]) == -1
     assert time.perf_counter() - start < 2.0
     assert len(claude_texts([_text("a" * cap)])) == 1
+
+
+@pytest.mark.parametrize("field", ["uri", "mimeType", "text"])
+def test_a_file_over_the_cap_is_refused_before_it_is_framed(field: str) -> None:
+    # Escaping can grow a header five-fold (a control character becomes `&#x1;`), and the frame copies the text: a
+    # file already over the cap must be refused on its raw size, with the cap's own refusal, before either.
+    big = "\x01" * (2 * prompt.MAX_PROMPT_TEXT_BYTES)
+    file: dict[str, Any] = {"uri": "file:///a", "text": "x"}
+    file[field] = big
+    block = _block(file)
+    tracemalloc.start()
+    try:
+        start = time.perf_counter()
+        with pytest.raises(prompt.PromptRefused) as refused:
+            prompt_line([_text("see"), block])
+        elapsed = time.perf_counter() - start
+        _, peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    assert (refused.value.index, str(refused.value)) == (
+        -1,
+        f"prompt refused (prompt): a prompt may hold at most {prompt.MAX_PROMPT_TEXT_BYTES} bytes of text",
+    )
+    assert peak < len(big) // 2
+    assert elapsed < 1.0
 
 
 def test_u_fdfa_200k_times_is_checked_in_under_a_second() -> None:
