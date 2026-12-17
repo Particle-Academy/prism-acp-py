@@ -52,6 +52,10 @@ class PromptRefused(ValueError):
 #: work done for a prompt is bounded whatever its length.
 MAX_PROMPT_BLOCKS = 10_000
 
+#: The most text one prompt may hold: 4 MiB of UTF-8, summed over every text block and every file as framed. Past
+#: any model's context window, and it bounds the work the frame check does for a single prompt.
+MAX_PROMPT_TEXT_BYTES = 4 * 1024 * 1024
+
 
 @dataclass(frozen=True)
 class _Snapshot:
@@ -126,13 +130,23 @@ class PreparedBlock:
 def prepare(content: str | list[Any], accepts: list[str] | tuple[str, ...]) -> list[PreparedBlock]:
     """Check a prompt against what a driver takes, and return it as the driver will send it. Each block's fields are
     read ONCE; every check and every byte sent comes from that single read. Raises PromptRefused -- naming the first
-    block it will not send, or the prompt as a whole (index -1) -- for more than MAX_PROMPT_BLOCKS blocks; an unknown
-    type, a kind outside ``accepts``, an image of an undocumented type, a block whose required fields are missing or
-    empty; and a prompt whose emitted text does not hold its file frames exactly as framed (see
-    :func:`_check_prompt_frames`). Matches the TypeScript reference's ``preparePrompt``."""
+    block it will not send, or the prompt as a whole (index -1) -- for:
+
+    - content that is neither a string nor a list, or more than MAX_PROMPT_BLOCKS blocks;
+    - an unknown type, a kind outside ``accepts``, an image of an undocumented type, or a block whose required fields
+      are missing or empty;
+    - text whose UTF-8 encoding, summed over every text block and every framed file, exceeds MAX_PROMPT_TEXT_BYTES;
+    - a text block, or a text file's uri, type or text, holding a code point this runtime's Unicode tables do not
+      assign (general category Cn);
+    - a prompt whose emitted text does not hold its file frames exactly as framed (see :func:`_check_prompt_frames`).
+
+    Text is sent well-formed: each unpaired surrogate becomes U+FFFD. Matches the TypeScript reference's
+    ``preparePrompt``."""
     if isinstance(content, str):
         items: list[Any] = [{"type": "text", "text": content}]
     else:
+        if not isinstance(content, list):
+            raise PromptRefused(-1, "prompt", "a prompt is a string or a list of blocks")
         if len(content) > MAX_PROMPT_BLOCKS:
             raise PromptRefused(
                 -1, "prompt", f"a prompt may hold at most {MAX_PROMPT_BLOCKS} blocks"
@@ -142,6 +156,16 @@ def prepare(content: str | list[Any], accepts: list[str] | tuple[str, ...]) -> l
         raise ValueError("a prompt needs at least one block")
     prepared: list[PreparedBlock] = []
     snapshots: list[_Snapshot] = []
+    text_bytes = 0
+
+    def count(sent: str) -> None:
+        nonlocal text_bytes
+        text_bytes += len(sent.encode("utf-8"))
+        if text_bytes > MAX_PROMPT_TEXT_BYTES:
+            raise PromptRefused(
+                -1, "prompt", f"a prompt may hold at most {MAX_PROMPT_TEXT_BYTES} bytes of text"
+            )
+
     for index, block in enumerate(items):
         s = _snapshot(block)
         snapshots.append(s)
@@ -155,7 +179,11 @@ def prepare(content: str | list[Any], accepts: list[str] | tuple[str, ...]) -> l
         if kind == "text":
             if not isinstance(s.text, str):
                 raise PromptRefused(index, "text", "it has no text")
-            prepared.append(PreparedBlock("text", index, text=_well_formed(s.text)))
+            text = _well_formed(s.text)
+            count(text)
+            if _unassigned(text):
+                raise PromptRefused(index, _describe(s), _UNASSIGNED_REASON)
+            prepared.append(PreparedBlock("text", index, text=text))
             continue
         if kind == "image":
             if not isinstance(s.mime_type, str) or s.mime_type not in IMAGE_TYPES:
@@ -183,9 +211,11 @@ def prepare(content: str | list[Any], accepts: list[str] | tuple[str, ...]) -> l
             continue
         well_uri, well_text = _well_formed(uri), _well_formed(text)
         tag = _tag_for(well_uri, well_mime, well_text)
-        prepared.append(
-            PreparedBlock("file", index, text=_frame(well_uri, well_mime, well_text, tag), tag=tag)
-        )
+        framed = _frame(well_uri, well_mime, well_text, tag)
+        count(framed)
+        if _unassigned(well_uri, well_mime, well_text):
+            raise PromptRefused(index, _describe(s), _UNASSIGNED_REASON)
+        prepared.append(PreparedBlock("file", index, text=framed, tag=tag))
     problem = _check_prompt_frames(prepared)
     if problem is not None:
         at, reason = problem
@@ -201,59 +231,134 @@ def blocks(content: str | list[Any], accepts: list[str] | tuple[str, ...]) -> li
     return [{"type": "text", "text": content}] if isinstance(content, str) else list(content)
 
 
-def _fold(value: str) -> str:
-    """The emitted text as the frame check reads it: NFKC, then case-folded."""
-    return unicodedata.normalize("NFKC", value).casefold()
+#: A code point the runtime's Unicode tables do not assign (general category Cn, which includes noncharacters).
+_UNASSIGNED_REASON = "it holds a code point this runtime's Unicode tables do not assign"
 
 
-_TAG_NAME = re.compile("file-([0-9a-f]{32})")
+def _unassigned(*values: str | None) -> bool:
+    """Whether any of the values holds a code point this runtime's Unicode tables do not assign."""
+    for value in values:
+        if value is None or value.isascii():
+            continue
+        if any(unicodedata.category(c) == "Cn" for c in set(value)):
+            return True
+    return False
+
+
+def _project_code_point(character: str) -> str:
+    """The projection of one code point that is not ASCII: see :func:`_project`."""
+    out = []
+    for c in unicodedata.normalize("NFKD", character):
+        x = ord(c)
+        if 0x30 <= x <= 0x39 or 0x61 <= x <= 0x7A:
+            out.append(c)
+        elif 0x41 <= x <= 0x5A:
+            out.append(chr(x + 0x20))
+        elif x in (0xDF, 0x1E9E):
+            out.append("ss")
+    return "".join(out)
+
+
+_NOT_PROJECTED = re.compile("[^0-9a-z]+")
+
+
+def _project(value: str) -> str:
+    """The text as the frame check reads it: NFKD, then full case folding, then every code point that is not an ASCII
+    letter or digit deleted. What is left is a string of ``[0-9a-z]``.
+
+    - Case folding is Unicode's full folding (CaseFolding.txt, statuses C and F), restricted to what can survive the
+      deletion: after NFKD, the only code points whose folding holds an ASCII letter or digit are ``A``-``Z`` (to
+      ``a``-``z``) and U+00DF and U+1E9E (each to ``ss``). The ports spell that out, so the three languages fold
+      identically.
+    - NFKD is applied one code point at a time, each result kept per distinct code point, so the work is linear in the
+      text and bounded per code point, whatever the text holds. This is exact: NFKD of a string is the decompositions
+      of its code points, concatenated, with only non-starters (canonical combining class above 0) then reordered; no
+      non-starter projects to anything, so the reordering cannot change what is left. The tests check that against
+      the runtime's own tables for every code point.
+    - Joining texts and then projecting gives exactly the projections joined, so a tag split across blocks is seen.
+    """
+    if not value.isascii():
+        value = value.translate(
+            {ord(c): _project_code_point(c) for c in set(value) if ord(c) > 0x7F}
+        )
+    return _NOT_PROJECTED.sub("", value.lower())
+
+
 _HEX_RUN = re.compile("[0-9a-f]{32,}")
+_HEX_32 = re.compile("[0-9a-f]{32}")
+
+_NAMES_UNKNOWN = "its text names a file frame tag that is not framed in this prompt"
+_CONTAINS_TAG = "its text contains a file frame tag of this prompt"
 
 
-def _frame_problem(folded: str, allowed: dict[str, int], known: dict[str, int]) -> str | None:
-    """Why a folded text does not hold exactly ``allowed`` frames, or None when it does. Every ``file-`` followed by
-    32 hex digits must name a known frame, and each known digest must occur -- anywhere, as any 32-digit window of a
-    run of hex digits -- exactly twice per copy allowed."""
-    for match in _TAG_NAME.finditer(folded):
-        if match.group(1) not in known:
-            return "its text names a file frame tag that is not framed in this prompt"
+def _scan_projection(projected: str, known: dict[str, int]) -> tuple[dict[str, int], bool]:
+    """One linear pass over a projection: how often each known digest occurs, as any 32-character window, and whether
+    ``file`` directly followed by 32 hex digits names a digest that is not known."""
     counts: dict[str, int] = {}
-    for run in _HEX_RUN.finditer(folded):
+    for run in _HEX_RUN.finditer(projected):
         hex_run = run.group(0)
         for i in range(len(hex_run) - 31):
             window = hex_run[i : i + 32]
             if window in known:
                 counts[window] = counts.get(window, 0) + 1
-    for digest in known:
-        if counts.get(digest, 0) != 2 * allowed.get(digest, 0):
-            return "its text contains a file frame tag of this prompt"
+    at = projected.find("file")
+    while at >= 0:
+        name = projected[at + 4 : at + 36]
+        if len(name) == 32 and _HEX_32.fullmatch(name) is not None and name not in known:
+            return counts, True
+        at = projected.find("file", at + 4)
+    return counts, False
+
+
+def _frame_problem(projected: str, allowed: dict[str, int], known: dict[str, int]) -> str | None:
+    """Why a projection does not hold exactly ``allowed`` frames, or None when it does: ``file`` followed by 32 hex
+    digits that names no known digest; or a digest that was found, or is allowed, occurring other than twice per copy
+    allowed. Only the digests found and those allowed are compared, so the work is linear in the projection."""
+    counts, unknown_name = _scan_projection(projected, known)
+    if unknown_name:
+        return _NAMES_UNKNOWN
+    for digest, n in counts.items():
+        if n != 2 * allowed.get(digest, 0):
+            return _CONTAINS_TAG
+    for digest, n in allowed.items():
+        if counts.get(digest, 0) != 2 * n:
+            return _CONTAINS_TAG
     return None
 
 
 def _check_prompt_frames(prepared: list[PreparedBlock]) -> tuple[int, str] | None:
     """The frame check, over the prompt's EMITTED text: every text the driver sends (text blocks, and each file as
-    framed), joined in order with nothing between them, folded with NFKC and then case-folded. It holds when every
-    ``file-`` followed by 32 hex digits names a file framed in this prompt, and each framed file's digest occurs
-    exactly twice per identical copy of that file -- its opening and closing tag, nowhere else. Text that splits a tag
-    across blocks, carries one in a header, or spells one with compatibility or case variants is therefore refused.
-    The check is one linear pass; only a refusal re-reads the blocks one by one, to name the first that is wrong on its
-    own, else the prompt. NFKC and case folding come from each language's Unicode tables, so a character added to
-    Unicode after one of them may fold differently between the three ports."""
+    framed), joined in order with nothing between them, and read through :func:`_project`. It holds when
+
+    - each framed file's digest occurs in the projection exactly twice per identical copy of that file -- its opening
+      and closing tag -- counting every 32-character window, and
+    - wherever ``file`` is directly followed by 32 hex digits in the projection, they are the digest of a file framed
+      in this prompt.
+
+    So no text in the prompt -- in another file, a uri, a type or a text block, split across blocks, or spelled with
+    compatibility forms, case, combining marks, or characters the projection deletes (invisible, format and
+    punctuation characters among them) -- holds another copy of a frame's digest. Code points this runtime does not
+    assign were already refused, so a character from a newer Unicode version than the runtime's is refused rather than
+    read differently. A refusal names the first block that is wrong on its own, else the prompt; each block is checked
+    against only the digests found in it and its own, so that pass is linear as well."""
     copies: dict[str, int] = {}
     segments: list[tuple[int, str, str | None]] = []
     for block in prepared:
         if block.type == "file":
             digest = block.tag[len("file-") :]
             copies[digest] = copies.get(digest, 0) + 1
-            segments.append((block.index, block.text, digest))
+            segments.append((block.index, _project(block.text), digest))
         elif block.type == "text":
-            segments.append((block.index, block.text, None))
-    if _frame_problem(_fold("".join(text for _, text, _ in segments)), copies, copies) is None:
+            segments.append((block.index, _project(block.text), None))
+    reason = _frame_problem("".join(projected for _, projected, _ in segments), copies, copies)
+    if reason is None:
         return None
-    for index, text, own in segments:
-        local = _frame_problem(_fold(text), {} if own is None else {own: 1}, copies)
+    for index, projected, own in segments:
+        local = _frame_problem(projected, {} if own is None else {own: 1}, copies)
         if local is not None:
             return index, local
+    if reason == _NAMES_UNKNOWN:
+        return -1, "its text, joined, names a file frame tag that is not framed in this prompt"
     return -1, "its text, joined, contains a file frame tag of this prompt"
 
 
@@ -331,11 +436,11 @@ def file_as_text(resource: dict[str, Any]) -> str:
         ...the file's text, exactly as supplied...
         </file-0123456789abcdef0123456789abcdef>
 
-    The uri, the type and the text are chosen by whoever supplied the file. The guarantee: the closing tag
-    ``</file-H>`` occurs exactly once, as the final line, and the header is one line naming exactly the supplied uri
-    and type. What holds for the returned text, after NFKC and case folding: the frame's digest occurs exactly twice
-    -- in the opening tag and in the closing tag, which is the final line -- and ``file-`` followed by 32 hex digits
-    occurs nowhere else; otherwise this raises ``ValueError``. The text is carried RAW -- not escaped -- so a model
+    The uri, the type and the text are chosen by whoever supplied the file. The header is one line naming exactly the
+    supplied uri and type. What holds for the returned text, read through the frame check's projection (NFKD, case
+    folding, everything but ASCII letters and digits deleted): the frame's digest occurs exactly twice -- in the
+    opening tag and in the closing tag, which is the final line -- and ``file`` followed by 32 hex digits names
+    nothing else; and no field holds a code point the runtime does not assign. Otherwise this raises ``ValueError``. The text is carried RAW -- not escaped -- so a model
     can quote and edit it byte for byte. The bytes are identical to the TypeScript reference's ``fileAsText``.
 
     - ``H`` is :func:`file_frame_tag`: 32 lowercase hex digits of SHA-256 over the uri, the type and the text. A text
@@ -347,10 +452,14 @@ def file_as_text(resource: dict[str, Any]) -> str:
     - Before anything else, each unpaired surrogate in the uri, type and text becomes U+FFFD.
     """
     uri, mime, text = _file_fields(resource)
+    if _unassigned(uri, mime, text):
+        raise ValueError(
+            "a text file cannot be framed: it holds a code point this runtime's Unicode tables do not assign"
+        )
     tag = _tag_for(uri, mime, text)
     framed = _frame(uri, mime, text, tag)
     digest = tag[len("file-") :]
-    if _frame_problem(_fold(framed), {digest: 1}, {digest: 1}) is not None:
+    if _frame_problem(_project(framed), {digest: 1}, {digest: 1}) is not None:
         raise ValueError("a text file cannot be framed: its text contains a file frame tag")
     return framed
 
