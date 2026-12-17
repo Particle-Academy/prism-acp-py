@@ -193,17 +193,19 @@ class CodexDriver(CodexItems, CodexNotifications, CodexPermissions):
         if self._turn_in_flight or self._queued_prompt is not None:
             raise RuntimeError("Codex turn already in flight")
         turn_input: list[dict[str, Any]] = []
-        for block in prompt.blocks(content, CAPABILITIES["promptBlocks"]):
-            kind = prompt.block_kind(block)
-            if kind == "text":
-                turn_input.append({"type": "text", "text": block["text"]})
-            elif kind == "image":
-                turn_input.append({"type": "localImage", "path": self._write_image(block)})
+        for block in prompt.prepare(content, CAPABILITIES["promptBlocks"]):
+            if block.type in ("text", "file"):
+                turn_input.append({"type": "text", "text": block.text})
+            elif block.type == "image":
+                turn_input.append(
+                    {
+                        "type": "localImage",
+                        "path": self._write_image(block.mime_type or "", block.data),
+                    }
+                )
             else:
-                resource = block.get("resource")
-                if not isinstance(resource, dict):
-                    raise RuntimeError("checked resource prompt lost its fields")
-                turn_input.append({"type": "text", "text": prompt.file_as_text(resource)})
+                # prompt.prepare admits no binary file for this driver.
+                raise RuntimeError("a binary file reached the Codex input items")
         self._turn_in_flight = True
         if self._peer is None or self._thread_id is None:
             self._queued_prompt = turn_input
@@ -398,13 +400,9 @@ class CodexDriver(CodexItems, CodexNotifications, CodexPermissions):
 
     # -------------------------------------------------------------------------------------------------------- turns
 
-    def _write_image(self, block: dict[str, Any]) -> str:
+    def _write_image(self, mime: str, data: str) -> str:
         if self._image_directory is None:
             self._image_directory = private_directory.create("prism-acp-codex-")
-        mime = block.get("mimeType")
-        data = block.get("data")
-        if not isinstance(mime, str) or not isinstance(data, str):
-            raise RuntimeError("checked image prompt lost its fields")  # noqa: TRY004  (an invariant)
         self._image_sequence += 1
         extension = _IMAGE_EXTENSIONS.get(mime, "img")
         path = os.path.join(self._image_directory, f"prompt-{self._image_sequence}.{extension}")
