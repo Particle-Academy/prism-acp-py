@@ -229,6 +229,11 @@ jobs:
           python -m pip install --upgrade twine
           python -m twine check dist/*
 
+      # The files uploaded to PyPI are these, not the build tests.yml checked: the
+      # backend is resolved again here. So the contents check runs on them too.
+      - name: The distributions carry exactly the package
+        run: python tools/check-package-contents.py dist
+
       - uses: actions/upload-artifact@v4
         with:
           name: dists
@@ -253,7 +258,9 @@ jobs:
       id-token: write
     steps:
       # No checkout. This job uploads exactly the files the build job checked.
-      - uses: actions/download-artifact@v4
+      # Pinned by SHA like the publish step: every step in this job can mint the
+      # publishing token, so none may follow a movable tag. v4.3.0.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: dists
           path: dist/

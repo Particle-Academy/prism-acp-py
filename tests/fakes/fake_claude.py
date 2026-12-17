@@ -10,7 +10,8 @@ per stdin frame. A prompt's text chooses the turn:
 - ``slow`` waits for an interrupt; ``fail`` fails on a rate limit; ``exit`` exits 3 mid-turn
 - ``hook <tool>`` runs the PreToolUse hook from --settings as Claude would and reports what it answered
 - ``file`` / ``settings`` report the --mcp-config / --settings file's contents
-- ``stderr-key`` / ``stderr-cutoff`` echo the API key to stderr, split across writes (for the redactor)
+- ``stderr-echo <text>`` / ``stderr-cutoff <text>`` write ``<text>`` to stderr, split across writes (for the
+  redactor). The test chooses the text and sends it in the prompt; the fake never reads a credential to echo it.
 - ``grandchild`` starts a long-sleeping grandchild and reports its pid
 - ``hostile`` writes malformed, ANSI, bidi and lone-surrogate frames
 - ``reinit <version>`` sends a second system/init claiming another version
@@ -303,17 +304,17 @@ def main() -> None:
                 else "(inline) " + path,
             )
             result()
-        elif said == "stderr-key":
-            key = os.environ.get("ANTHROPIC_API_KEY", "")
-            sys.stderr.buffer.write(("fixture diagnostic \u96ea " + key[:7]).encode("utf-8"))
+        elif said.startswith("stderr-echo "):
+            echoed = said[len("stderr-echo ") :]
+            sys.stderr.buffer.write(("fixture diagnostic \u96ea " + echoed[:7]).encode("utf-8"))
             sys.stderr.flush()
             time.sleep(0.04)
-            sys.stderr.write(key[7:] + " complete\n")
+            sys.stderr.write(echoed[7:] + " complete\n")
             sys.stderr.flush()
             text(turn, "fixture completed")
             result()
-        elif said == "stderr-cutoff":
-            sys.stderr.write("fixture cutoff " + os.environ.get("ANTHROPIC_API_KEY", "")[:8])
+        elif said.startswith("stderr-cutoff "):
+            sys.stderr.write("fixture cutoff " + said[len("stderr-cutoff ") :][:8])
             sys.stderr.flush()
             text(turn, "fixture completed")
             result()
