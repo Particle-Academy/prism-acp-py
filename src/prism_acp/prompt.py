@@ -167,13 +167,16 @@ def prepare(content: str | list[Any], accepts: list[str] | tuple[str, ...]) -> l
         snapshots: list[_Snapshot] = []
         text_bytes = 0
 
+        def over_cap() -> PromptRefused:
+            return PromptRefused(
+                -1, "prompt", f"a prompt may hold at most {MAX_PROMPT_TEXT_BYTES} bytes of text"
+            )
+
         def count(sent: str) -> None:
             nonlocal text_bytes
             text_bytes += len(sent.encode("utf-8"))
             if text_bytes > MAX_PROMPT_TEXT_BYTES:
-                raise PromptRefused(
-                    -1, "prompt", f"a prompt may hold at most {MAX_PROMPT_TEXT_BYTES} bytes of text"
-                )
+                raise over_cap()
 
         for index, block in enumerate(items):
             s = _snapshot(block)
@@ -208,8 +211,8 @@ def prepare(content: str | list[Any], accepts: list[str] | tuple[str, ...]) -> l
             uri, mime, text, blob = s.resource
             if not isinstance(uri, str) or uri == "":
                 raise PromptRefused(index, _describe(s), "it has no uri")
-            well_mime = _well_formed(mime) if isinstance(mime, str) else None
             if kind == "resource-blob":
+                well_mime = _well_formed(mime) if isinstance(mime, str) else None
                 if blob == "":
                     raise PromptRefused(index, _describe(s), "its blob is empty")
                 prepared.append(
@@ -218,7 +221,19 @@ def prepare(content: str | list[Any], accepts: list[str] | tuple[str, ...]) -> l
                     )
                 )
                 continue
+            # The frame only grows a file (escaping, the rule line, the tags), so a file whose fields already break
+            # the cap gets the cap's refusal here, before it is hashed, escaped or framed. Code points first (no copy;
+            # never more than the UTF-8 bytes), then, once each field is bounded, the exact UTF-8 size.
+            raw = (uri, mime if isinstance(mime, str) else "", text)
+            if text_bytes + sum(len(field) for field in raw) > MAX_PROMPT_TEXT_BYTES:
+                raise over_cap()
+            well_mime = _well_formed(mime) if isinstance(mime, str) else None
             well_uri, well_text = _well_formed(uri), _well_formed(text)
+            exact = sum(
+                len(field.encode("utf-8")) for field in (well_uri, well_mime or "", well_text)
+            )
+            if text_bytes + exact > MAX_PROMPT_TEXT_BYTES:
+                raise over_cap()
             tag = _tag_for(key, well_uri, well_mime, well_text)
             framed = _frame(well_uri, well_mime, well_text, tag)
             count(framed)
