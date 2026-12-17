@@ -575,8 +575,10 @@ def test_an_explicit_key_reaches_the_cli_only_through_its_own_home_and_never_its
     credentials = ProviderCredentials("apiKey", DUMMY_KEY, str(home))
 
     async def script(driver: ClaudeDriver, seen: Seen) -> str:
-        await turn(driver, seen, "stderr-key")
-        driver.prompt("stderr-cutoff")
+        # The fake writes back what the prompt names; the key itself reached it through its environment (checked
+        # below through keyMatchesDummy), so this asks only whether the driver redacts the key it configured.
+        await turn(driver, seen, f"stderr-echo {DUMMY_KEY}")
+        driver.prompt(f"stderr-cutoff {DUMMY_KEY}")
         await until(lambda: len(seen.exits) == 1)
         return driver.stderr
 
