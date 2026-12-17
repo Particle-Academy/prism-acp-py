@@ -57,7 +57,8 @@ First release in preparation. Nothing has been published to PyPI.
   Unicode tables do not assign is refused. `prompt.blocks` gives the same verdict. `prompt.file_as_text` called
   directly runs the same checks on its one file and raises `ValueError`. A prompt holds at most
   `prompt.MAX_PROMPT_BLOCKS` (10,000) blocks and `prompt.MAX_PROMPT_TEXT_BYTES` (4 MiB) of UTF-8 text, and content
-  that is not a string or a list is refused. A list is copied with `list.copy` before it is counted or read, so a
+  that is not a string or a list is refused. A file whose uri, type and text already exceed what is left of the cap
+  is refused before it is hashed, escaped or framed, with the same refusal. A list is copied with `list.copy` before it is counted or read, so a
   subclass's own `__len__` or `__iter__` does not change what is checked.
 - The type and mimeType quoted in a `PromptRefused` message are cut to their first 64 code points plus an ellipsis
   when longer, then written as the frame header writes them, so a refusal is one short line of plain ASCII whatever
